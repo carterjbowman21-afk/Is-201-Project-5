@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tic-Tac-Toe</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+    <!-- Font Awesome icons (for the menu button on small screens)-->
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+    <!-- Google fonts-->
+    <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet" type="text/css" />
+    <!-- Site theme CSS (for the menu bar)-->
+    <link href="css/styles.css" rel="stylesheet" />
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #f4f6f8;
+            color: #212529;
+        }
+
+        /* No header photo behind the menu on this page, so give it a solid dark bar */
+        #mainNav:not(.is-fixed) { position: relative; }
+        @media (min-width: 992px) {
+            #mainNav:not(.is-fixed) { background-color: #212529; }
+        }
+
+        .game {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 16px;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        .game h1 { margin: 0 0 8px; }
+
+        #status {
+            font-size: 1.25rem;
+            min-height: 1.5em;
+            margin-bottom: 20px;
+        }
+
+        #board {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-template-rows: repeat(3, 100px);
+            gap: 8px;
+            background: #212529;
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        .cell {
+            border: none;
+            background: #fff;
+            font-size: 3rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .cell:hover:not(:disabled) { background: #e9ecef; }
+        .cell:disabled { cursor: default; }
+        /* multiply blends the clubs picture's white background into the box color */
+        .cell img { width: 90%; height: 90%; display: block; margin: auto; mix-blend-mode: multiply; }
+        /* the ball picture already has a transparent background */
+        .cell img.ball { width: 80%; height: 80%; mix-blend-mode: normal; }
+        .cell.win { background: #d1e7dd; }
+
+        #restart {
+            margin-top: 20px;
+            padding: 10px 24px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 6px;
+            background: #0085a1;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        #restart:hover { background: #006a80; }
+
+        #home-link { margin-top: 16px; color: #0085a1; }
+    </style>
+</head>
+<body>
+    <!-- Navigation-->
+    <nav class="navbar navbar-expand-lg navbar-light" id="mainNav">
+        <div class="container px-4 px-lg-5">
+            <a class="navbar-brand" href="index.html">Resume</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                Menu
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav ms-auto py-4 py-lg-0">
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="FromScratch.html">From Scratch</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="WebApp.html">Web App</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main class="game">
+        <h1>Tic-Tac-Toe</h1>
+        <div id="status"></div>
+        <div id="board"></div>
+        <button id="restart">New Game</button>
+        <a id="home-link" href="index.html">Back to Home</a>
+    </main>
+
+    <script>
+        const LINES = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
+            [0, 3, 6], [1, 4, 7], [2, 5, 8], // columns
+            [0, 4, 8], [2, 4, 6]             // diagonals
+        ];
+
+        const boardEl = document.getElementById("board");
+        const statusEl = document.getElementById("status");
+        let board, gameOver, cells;
+
+        function startGame() {
+            board = Array(9).fill("");
+            gameOver = false;
+            boardEl.innerHTML = "";
+            cells = [];
+            for (let i = 0; i < 9; i++) {
+                const cell = document.createElement("button");
+                cell.className = "cell";
+                cell.addEventListener("click", () => playerMove(i));
+                boardEl.appendChild(cell);
+                cells.push(cell);
+            }
+            statusEl.textContent = "Your turn: place a golf club in one of the boxes.";
+        }
+
+        // The player's X is drawn as a golf club, the computer's O as a golf ball
+        const CLUB_IMG = `<img src="assets/img/golf-clubs.png" alt="Golf clubs" />`;
+        const BALL_IMG = `<img class="ball" src="assets/img/golf-ball.png" alt="Golf ball" />`;
+
+        function place(i, mark) {
+            board[i] = mark;
+            cells[i].innerHTML = mark === "X" ? CLUB_IMG : BALL_IMG;
+            cells[i].classList.add(mark.toLowerCase());
+            cells[i].disabled = true;
+        }
+
+        function findWinner() {
+            for (const line of LINES) {
+                const [a, b, c] = line;
+                if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+                    return { mark: board[a], line };
+                }
+            }
+            return null;
+        }
+
+        function checkEnd() {
+            const win = findWinner();
+            if (win) {
+                win.line.forEach(i => cells[i].classList.add("win"));
+                statusEl.textContent = win.mark === "X" ? "You win!" : "The computer wins!";
+            } else if (board.every(v => v)) {
+                statusEl.textContent = "It's a tie!";
+            } else {
+                return false;
+            }
+            gameOver = true;
+            cells.forEach(c => c.disabled = true);
+            return true;
+        }
+
+        function playerMove(i) {
+            if (gameOver || board[i]) return;
+            place(i, "X");
+            if (checkEnd()) return;
+            statusEl.textContent = "Computer is thinking...";
+            cells.forEach(c => c.disabled = true);
+            setTimeout(computerMove, 400);
+        }
+
+        // Find a square that completes three in a row for the given mark
+        function findCompletingMove(mark) {
+            for (const [a, b, c] of LINES) {
+                const marks = [board[a], board[b], board[c]];
+                const empties = [a, b, c].filter(i => !board[i]);
+                if (empties.length === 1 && marks.filter(m => m === mark).length === 2) {
+                    return empties[0];
+                }
+            }
+            return -1;
+        }
+
+        function computerMove() {
+            const empty = board.map((v, i) => v ? -1 : i).filter(i => i >= 0);
+            let move = findCompletingMove("O");               // 1. win if possible
+            if (move < 0) move = findCompletingMove("X");     // 2. block the player
+            if (move < 0 && !board[4]) move = 4;              // 3. take the center
+            if (move < 0) {                                   // 4. random open square
+                move = empty[Math.floor(Math.random() * empty.length)];
+            }
+            place(move, "O");
+            board.forEach((v, i) => { if (!v) cells[i].disabled = false; });
+            if (!checkEnd()) {
+                statusEl.textContent = "Your turn: place a golf club in one of the boxes.";
+            }
+        }
+
+        document.getElementById("restart").addEventListener("click", startGame);
+        startGame();
+    </script>
+    <!-- Bootstrap core JS (opens the menu on small screens)-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Core theme JS (menu behavior when scrolling)-->
+    <script src="js/scripts.js"></script>
+</body>
+</html>
