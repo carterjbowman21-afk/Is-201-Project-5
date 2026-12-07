@@ -1,0 +1,183 @@
+/* Page background and base font */
+body {
+    margin: 0;
+    background-color: rgb(17, 133, 17);   /* fairway green */
+    color: #f8f9fa;
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.6;
+}
+
+/* Smooth scrolling for the on-page anchors */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Header block */
+.header {
+    background-color: #0f3320;
+    text-align: center;
+    padding: 20px 20px 40px;
+    border-bottom: 4px solid #f2c94c;
+}
+
+.header h1 {
+    margin: 20px 0 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 3rem;
+    color: #f2c94c;              /* Masters-style gold */
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.tagline {
+    margin: 0;
+    font-style: italic;
+    color: #d8e8dc;
+}
+
+/* Navigation back to the professional pages */
+.nav {
+    text-align: right;
+}
+
+.nav a {
+    margin-left: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.nav a:hover {
+    color: #f2c94c;
+}
+
+/* Table of contents */
+.toc {
+    background-color: #f2c94c;
+    text-align: center;
+    padding: 12px;
+}
+
+.toc a {
+    margin: 0 12px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    color: #0f3320;
+    text-decoration: none;
+}
+
+.toc a:hover {
+    text-decoration: underline;
+}
+
+/* Main content column */
+.content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Each section is a card */
+.section {
+    background-color: #ffffff;
+    color: #212529;
+    border-radius: 10px;
+    padding: 24px 32px;
+    margin: 30px 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+h2 {
+    margin-top: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #0f3320;
+    border-bottom: 2px solid #f2c94c;
+    padding-bottom: 6px;
+}
+
+/* Profile: photo beside quick facts */
+.profile {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.photo {
+    width: 300px;
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+.facts p {
+    margin: 6px 0;
+}
+
+.label {
+    font-weight: bold;
+    color: #0f3320;
+}
+
+/* Career timeline lists */
+ol li {
+    margin-bottom: 12px;
+}
+
+ul li {
+    margin-bottom: 2px;
+    color: #495057;
+}
+
+/* Major wins: four cards in a row */
+.majors {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.major {
+    flex: 1 1 180px;
+    background-color: #e8f3ec;
+    border: 2px solid rgb(17, 133, 17);
+    border-radius: 8px;
+    text-align: center;
+    padding: 16px;
+}
+
+.major h3 {
+    margin: 8px 0 4px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.1rem;
+    color: #0f3320;
+}
+
+.major p {
+    margin: 0;
+    color: #6c757d;
+}
+
+.icon {
+    width: 48px;
+    height: 48px;
+}
+
+/* Video and Tableau embeds: keep a 16:9 shape */
+.embed iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 8px;
+}
+
+/* Footer */
+.footer {
+    background-color: #0f3320;
+    text-align: center;
+    padding: 20px;
+}
+
+.footer a {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #f2c94c;
+}
